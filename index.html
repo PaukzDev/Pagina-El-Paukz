@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paukz | Canal Oficial</title>
+  <link rel="icon" href="https://www.youtube.com/s/desktop/fe9b36e5/img/favicon_32x32.png" type="image/png">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #0a0a0a;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* HEADER */
+    header {
+      position: fixed;
+      top: 0; left: 0; width: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 10%;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(0,255,127,0.2);
+    }
+    header h1 {
+      color: #00ff7f;
+      font-size: 28px;
+      letter-spacing: 1px;
+      text-shadow: 0 0 10px #00ff7f;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 25px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    nav a:hover {
+      color: #00ff7f;
+    }
+
+    /* HERO */
+    .hero {
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center;
+      padding: 0 10%;
+    }
+
+    /* Fondo animado moderno */
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 20%, rgba(0,255,127,0.25), transparent 70%),
+                  radial-gradient(circle at 80% 80%, rgba(0,255,255,0.25), transparent 70%),
+                  url('https://images.unsplash.com/photo-1600267165546-8a1a7b72f3a3?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      animation: bgMove 10s infinite alternate ease-in-out;
+      filter: brightness(0.7);
+      z-index: -1;
+    }
+
+    @keyframes bgMove {
+      0% { transform: scale(1) translate(0,0); }
+      100% { transform: scale(1.1) translate(-20px, -20px); }
+    }
+
+    .hero h2 {
+      font-size: 60px;
+      color: #00ff7f;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      text-shadow: 0 0 25px #00ff7f;
+      animation: float 3s ease-in-out infinite;
+    }
+    .hero p {
+      margin-top: 20px;
+      color: #ccc;
+      font-size: 20px;
+      max-width: 700px;
+    }
+    .hero a {
+      margin-top: 35px;
+      padding: 14px 40px;
+      background: linear-gradient(90deg, #00ff7f, #00b894);
+      border: none;
+      color: #000;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: 0.3s;
+      box-shadow: 0 0 20px #00ff7f;
+    }
+    .hero a:hover {
+      transform: scale(1.07);
+      background: linear-gradient(90deg, #00cc66, #00ff7f);
+    }
+
+    /* ABOUT */
+    .about {
+      padding: 100px 10%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 60px;
+      background: #0d0d0d;
+    }
+    .about img {
+      width: 380px;
+      border-radius: 30px;
+      box-shadow: 0 0 40px rgba(0,255,127,0.3);
+      transition: 0.4s;
+    }
+    .about img:hover {
+      transform: scale(1.05);
+    }
+    .about-text {
+      max-width: 600px;
+    }
+    .about-text h2 {
+      color: #00ff7f;
+      font-size: 40px;
+      margin-bottom: 20px;
+      text-shadow: 0 0 20px rgba(0,255,127,0.4);
+    }
+    .about-text p {
+      font-size: 18px;
+      color: #ccc;
+      line-height: 1.7;
+      margin-bottom: 25px;
+    }
+    .about-text a {
+      display: inline-block;
+      padding: 12px 35px;
+      background: #00ff7f;
+      color: #000;
+      border-radius: 30px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .about-text a:hover {
+      transform: scale(1.08);
+      background: #00cc66;
+    }
+
+    /* SOCIAL PANEL */
+    .socials-floating {
+      position: fixed;
+      top: 50%;
+      right: 20px;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      z-index: 1000;
+    }
+    .socials-floating a {
+      width: 45px; height: 45px;
+      background: #00ff7f;
+      display: flex; justify-content: center; align-items: center;
+      color: #000;
+      border-radius: 50%;
+      font-size: 22px;
+      text-decoration: none;
+      box-shadow: 0 0 15px rgba(0,255,127,0.5);
+      transition: 0.3s;
+    }
+    .socials-floating a:hover {
+      transform: scale(1.1);
+      background: #00cc66;
+      color: #fff;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #0b0b0b;
+      padding: 40px;
+      text-align: center;
+      color: #777;
+      font-size: 15px;
+    }
+
+    /* ANIMATIONS */
+    @keyframes float { 0%,100% { transform: translateY(0);} 50% { transform: translateY(-10px);} }
+
+    @media (max-width: 768px) {
+      .hero h2 { font-size: 40px; }
+      .about { flex-direction: column; text-align: center; }
+      .about img { width: 300px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Paukz</h1>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#sobre">Sobre mí</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <!-- SOCIAL ICONS -->
+  <div class="socials-floating">
+    <a href="https://www.youtube.com/@Paukz_Oficcial" target="_blank">🎥</a>
+    <a href="https://kick.com/paukz" target="_blank">💚</a>
+    <a href="https://tiktok.com/@elpaukz" target="_blank">🎵</a>
+    <a href="https://discord.gg/" target="_blank">💬</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <h2>Paukz Oficial</h2>
+    <p>Streamings llenos de energía, momentos únicos y contenido con estilo.  
+       ¡Únete al mundo de Paukz y siente el verdadero flow gamer!</p>
+    <a href="https://www.youtube.com/@Paukz_Oficcial" target="_blank">Entrar al Canal 🔥</a>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="sobre">
+    <img src="https://i.ytimg.com/vi/ZO9Rfun3tU0/maxresdefault.jpg" alt="Paukz en acción">
+    <div class="about-text">
+      <h2>¿Quién es Paukz?</h2>
+      <p>
+        Soy creador de contenido, streamer y amante del gaming.  
+        En mis canales encontrarás diversión, competencias, retos y momentos épicos.  
+        Ya sea en YouTube, Kick o TikTok, mi misión es entretenerte con la mejor vibra deportiva y gamer.
+      </p>
+      <a href="https://kick.com/paukz" target="_blank">Verme en Kick 💚</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contacto">
+    <p>© 2025 Paukz - Todos los derechos reservados. | Diseñado con estilo 💚</p>
+  </footer>
+
+</body>
+</html>
